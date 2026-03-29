@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nalam Balaji Kiran Santhosh — Frontend developer focused on AI automation. B.Tech CSE, Mohan Babu University." />
+  <meta name="theme-color" content="#06060a" />
+  <meta name="author" content="Nalam Balaji Kiran Santhosh" />
+  <!-- After deploy: add <meta property="og:url" content="https://your-domain/"/> with your real URL. See README.md. -->
+  <meta property="og:title" content="Nalam Balaji Kiran Santhosh — Portfolio" />
+  <meta property="og:description" content="Frontend developer · AI automation. B.Tech CSE, Mohan Babu University, Tirupati." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nalam Balaji Kiran Santhosh — Portfolio" />
+  <meta name="twitter:description" content="Frontend developer · AI automation. B.Tech CSE, Mohan Babu University." />
+  <title>Nalam Balaji Kiran Santhosh — Portfolio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06060a;
+      --bg-elevated: #0c0c14;
+      --text: #f0eef6;
+      --muted: rgba(240, 238, 246, 0.62);
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --accent-a: #a78bfa;
+      --accent-b: #38bdf8;
+      --accent-c: #fb7185;
+      --accent-glow: rgba(139, 92, 246, 0.45);
+      --ring: rgba(167, 139, 250, 0.4);
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 100% 80% at 50% -30%, rgba(139, 92, 246, 0.14), transparent 50%),
+        radial-gradient(ellipse 80% 50% at 100% 50%, rgba(56, 189, 248, 0.06), transparent 45%);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    @media (pointer: coarse) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring, .cursor-glow { display: none !important; }
+    }
+
+    /* Cursor layers */
+    .cursor-dot, .cursor-ring, .cursor-glow {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--ring);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+    }
+    .cursor-ring.is-down { width: 28px; height: 28px; border-color: var(--accent-b); }
+    .cursor-glow {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.12) 0%, transparent 70%);
+      z-index: 9998;
+      opacity: 0.9;
+    }
+
+    /* Ambient cursor spotlight on background */
+    #spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        600px circle at var(--sx, 50%) var(--sy, 50%),
+        rgba(34, 211, 238, 0.06) 0%,
+        transparent 55%
+      );
+    }
+
+    canvas#particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    #canvas-3d {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+      background: linear-gradient(to bottom, rgba(5, 5, 8, 0.85), transparent);
+      backdrop-filter: blur(8px);
+    }
+    @media (max-width: 720px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .logo { max-width: 100%; }
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.7rem, 2.1vw, 1rem);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      max-width: min(100%, 22rem);
+      background: linear-gradient(125deg, var(--accent-a), var(--accent-b));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      list-style: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(2rem, 5vw, 4rem);
+      text-align: center;
+    }
+    .hero .name-block {
+      margin-bottom: 1.25rem;
+    }
+    .hero .name-full {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.2vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      max-width: min(96vw, 38rem);
+      margin-left: auto;
+      margin-right: auto;
+      background: linear-gradient(125deg, #e9e4ff 0%, var(--accent-a) 35%, var(--accent-b) 65%, #fecdd3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: block;
+    }
+    .hero .role-line {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-b);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+    .hero .tagline {
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 30rem;
+      margin-bottom: 2rem;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 1.35rem 1.6rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+    .glass.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      text-align: left;
+      max-width: 34rem;
+      width: 100%;
+    }
+    .line { margin: 0.35rem 0; opacity: 0.92; }
+    .ok { color: #34d399; }
+    .dim { opacity: 0.55; }
+    #typed::after {
+      content: '▌';
+      animation: blink 0.8s step-end infinite;
+      color: var(--accent-b);
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      transition: transform 0.2s ease, background 0.2s ease;
+      will-change: transform;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.35), rgba(34, 211, 238, 0.25));
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+    section {
+      padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.55;
+      max-width: 40rem;
+    }
+
+    /* Floating decorative orbs */
+    .float-wrap {
+      position: relative;
+      perspective: 1200px;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: float-y 12s ease-in-out infinite;
+    }
+    .orb.a { width: 200px; height: 200px; background: var(--accent-a); top: -5%; left: 5%; animation-delay: 0s; }
+    .orb.b { width: 160px; height: 160px; background: var(--accent-c); bottom: 10%; right: 8%; animation-delay: -4s; }
+    .orb.c { width: 120px; height: 120px; background: var(--accent-b); top: 40%; right: 15%; animation-delay: -7s; }
+    @keyframes float-y {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(10px, -18px, 0) scale(1.03); }
+    }
+
+    /* 3D tilt cards */
+    .tilt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+    .tilt-inner {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+      animation: float-card 9s ease-in-out infinite;
+    }
+    .tilt-card:nth-child(1) .tilt-inner { animation-delay: 0s; }
+    .tilt-card:nth-child(2) .tilt-inner { animation-delay: -2s; }
+    .tilt-card:nth-child(3) .tilt-inner { animation-delay: -4.5s; }
+    .tilt-card:nth-child(4) .tilt-inner { animation-delay: -6s; }
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .tilt-inner h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent-b);
+    }
+    .tilt-inner p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+
+    .projects {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .project {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.5rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .project:hover {
+      border-color: rgba(167, 139, 250, 0.35);
+      box-shadow: 0 12px 40px rgba(167, 139, 250, 0.08);
+    }
+    .project h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .project p { color: var(--muted); font-size: 0.9rem; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent-b);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: rgba(232, 230, 240, 0.38);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+    footer a {
+      color: rgba(167, 139, 250, 0.75);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    footer a:hover { color: var(--accent-b); }
+    a.project { cursor: pointer; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div id="spotlight"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div id="canvas-3d" aria-hidden="true"></div>
+
+  <div class="content">
+    <nav>
+      <span class="logo">Nalam Balaji Kiran Santhosh</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://github.com/balaji-nalam" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero float-wrap">
+      <div class="orb a"></div>
+      <div class="orb b"></div>
+      <div class="orb c"></div>
+      <p class="role-line">Frontend developer · AI automation</p>
+      <h1 class="name-block">
+        <span class="name-full">Nalam Balaji Kiran Santhosh</span>
+      </h1>
+      <p class="tagline">I build clean interfaces and explore how AI can automate real workflows — from semantic HTML &amp; CSS to intelligent agents.</p>
+      <div class="glass mono">
+        <div class="line dim">// snapshot</div>
+        <div class="line"><span class="ok">✓</span> B.Tech CSE · Mohan Babu University · Tirupati</div>
+        <div class="line"><span class="ok">✓</span> Frontend stack: HTML, CSS — growing into full-stack &amp; AI</div>
+        <div class="line"><span class="ok">✓</span> Open source on GitHub — see featured work below</div>
+        <div class="line" style="margin-top: 0.75rem"><span id="typed"></span></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary magnetic" href="#work">View work</a>
+        <a class="btn magnetic" href="mailto:balajikiransanthoshnalam@gmail.com">Email me</a>
+      </div>
+    </header>
+
+    <section id="about" class="reveal">
+      <h2 class="section-title">About</h2>
+      <p class="section-sub">Student developer, focused on clarity, performance, and practical AI.</p>
+      <div class="glass" style="max-width: 42rem">
+        <p style="color: var(--muted); line-height: 1.75; font-weight: 400;">
+          I’m a <strong style="color: rgba(240,238,246,0.95); font-weight: 600;">2nd year B.Tech</strong> student in
+          <strong style="color: rgba(240,238,246,0.95); font-weight: 600;">Computer Science &amp; Engineering</strong> at
+          <strong style="color: rgba(240,238,246,0.95); font-weight: 600;">Mohan Babu University</strong>, Tirupati.
+          I care about frontend craft, readable code, and using <strong style="color: rgba(240,238,246,0.95); font-weight: 600;">AI automation</strong> to
+          solve repetitive problems — not as a gimmick, but as a tool that ships.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal float-wrap">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Core stack today — with room to grow into frameworks, tooling, and AI-driven workflows.</p>
+      <div class="tilt-grid">
+        <div class="tilt-card" data-tilt>
+          <div class="tilt-inner">
+            <h3>HTML &amp; structure</h3>
+            <p>Semantic markup, accessibility-minded sections, clean document outline.</p>
+          </div>
+        </div>
+        <div class="tilt-card" data-tilt>
+          <div class="tilt-inner">
+            <h3>CSS &amp; layout</h3>
+            <p>Modern layout, responsive grids, subtle motion, and polished UI details.</p>
+          </div>
+        </div>
+        <div class="tilt-card" data-tilt>
+          <div class="tilt-inner">
+            <h3>AI &amp; automation</h3>
+            <p>Exploring agents and scripted workflows — Python projects on GitHub.</p>
+          </div>
+        </div>
+        <div class="tilt-card" data-tilt>
+          <div class="tilt-inner">
+            <h3>Collaboration</h3>
+            <p>Git, clear commits, and learning to work in small teams on real codebases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="reveal">
+      <h2 class="section-title">Selected work</h2>
+      <p class="section-sub">Live links — this is what recruiters can verify.</p>
+      <div class="projects">
+        <a class="project magnetic-row" href="https://github.com/balaji-nalam/AI-agent-bot-project" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: grid;">
+          <div>
+            <h3>AI agent bot project</h3>
+            <p>Python-based automation / agent experiment — explore the repo for architecture and scripts.</p>
+          </div>
+          <span class="pill">Python · GitHub</span>
+        </a>
+        <article class="project magnetic-row">
+          <div>
+            <h3>Personal portfolio (this site)</h3>
+            <p>Single-page portfolio: WebGL, particles, glass UI, and performance-conscious animation.</p>
+          </div>
+          <span class="pill">HTML · CSS · JS</span>
+        </article>
+        <article class="project magnetic-row">
+          <div>
+            <h3>Frontend foundations</h3>
+            <p>Landing pages and UI components — HTML/CSS first, with an eye on Core Web Vitals.</p>
+          </div>
+          <span class="pill">HTML · CSS</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Hiring, internships, or collaboration — I’d like to hear from you.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+        <a class="btn btn-primary magnetic" href="mailto:balajikiransanthoshnalam@gmail.com">balajikiransanthoshnalam@gmail.com</a>
+        <a class="btn magnetic" href="https://github.com/balaji-nalam" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="y"></span> Nalam Balaji Kiran Santhosh ·
+      <a href="https://github.com/balaji-nalam" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.45);">GitHub</a>
+      · Tirupati, India
+    </footer>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DPR_CAP = 2;
+
+    /* --- Three.js: wireframe torus knot (lightweight) --- */
+    const host = document.getElementById('canvas-3d');
+    let renderer, scene, camera, mesh, innerMesh;
+    let running = !document.hidden;
+
+    function initThree() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 100);
+      camera.position.set(0, 0.2, 4.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(DPR_CAP, window.devicePixelRatio || 1));
+      renderer.setSize(w, h);
+      renderer.setClearColor(0x000000, 0);
+      host.appendChild(renderer.domElement);
+
+      const geo = new THREE.TorusKnotGeometry(0.85, 0.28, 120, 16);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0x8b5cf6,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.52
+      });
+      mesh = new THREE.Mesh(geo, mat);
+      scene.add(mesh);
+
+      const inner = new THREE.IcosahedronGeometry(0.45, 1);
+      const innerMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.32
+      });
+      innerMesh = new THREE.Mesh(inner, innerMat);
+      scene.add(innerMesh);
+
+      const amb = new THREE.AmbientLight(0xffffff, 0.2);
+      scene.add(amb);
+    }
+
+    let t0 = performance.now();
+    function tick(now) {
+      if (!running) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min(0.05, (now - t0) / 1000);
+      t0 = now;
+
+      if (mesh && innerMesh) {
+        mesh.rotation.x += 0.15 * dt;
+        mesh.rotation.y += 0.22 * dt;
+        innerMesh.rotation.x -= 0.25 * dt;
+        innerMesh.rotation.z += 0.18 * dt;
+        const s = 1 + 0.04 * Math.sin(now * 0.001);
+        innerMesh.scale.setScalar(s);
+      }
+      if (renderer && scene && camera) renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+
+    if (!prefersReduced) {
+      initThree();
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', () => {
+      if (!renderer || !camera) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(DPR_CAP, window.devicePixelRatio || 1));
+      renderer.setSize(w, h);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      running = !document.hidden;
+      t0 = performance.now();
+    });
+
+    /* --- Particles (optimized 2D canvas) --- */
+    const pCanvas = document.getElementById('particles');
+    const pctx = pCanvas.getContext('2d');
+    let pw, ph, pts;
+
+    function resizeParticles() {
+      pw = pCanvas.width = Math.floor(window.innerWidth * Math.min(DPR_CAP, window.devicePixelRatio || 1));
+      ph = pCanvas.height = Math.floor(window.innerHeight * Math.min(DPR_CAP, window.devicePixelRatio || 1));
+      pCanvas.style.width = window.innerWidth + 'px';
+      pCanvas.style.height = window.innerHeight + 'px';
+      const n = Math.min(100, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * pw,
+        y: Math.random() * ph,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.4,
+        hue: 250 + Math.random() * 90
+      }));
+    }
+    resizeParticles();
+    window.addEventListener('resize', resizeParticles);
+
+    function particleFrame() {
+      if (running && pctx && pts && !prefersReduced) {
+        pctx.fillStyle = 'rgba(6, 6, 10, 0.12)';
+        pctx.fillRect(0, 0, pw, ph);
+        for (const p of pts) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > pw) p.vx *= -1;
+          if (p.y < 0 || p.y > ph) p.vy *= -1;
+          const g = pctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 10);
+          g.addColorStop(0, `hsla(${p.hue}, 75%, 62%, 0.28)`);
+          g.addColorStop(1, 'transparent');
+          pctx.fillStyle = g;
+          pctx.beginPath();
+          pctx.arc(p.x, p.y, p.r * 10, 0, Math.PI * 2);
+          pctx.fill();
+        }
+      }
+      requestAnimationFrame(particleFrame);
+    }
+    requestAnimationFrame(particleFrame);
+
+    /* --- Cursor: lerp ring + dot + glow + CSS vars spotlight --- */
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    const glow = document.getElementById('cursorGlow');
+    const spotlight = document.getElementById('spotlight');
+    let mx = window.innerWidth / 2;
+    let my = window.innerHeight / 2;
+    let rx = mx, ry = my, gx = mx, gy = my;
+
+    window.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.left = mx + 'px';
+      dot.style.top = my + 'px';
+      const px = (mx / window.innerWidth) * 100;
+      const py = (my / window.innerHeight) * 100;
+      spotlight.style.setProperty('--sx', px + '%');
+      spotlight.style.setProperty('--sy', py + '%');
+    });
+
+    window.addEventListener('mousedown', () => ring.classList.add('is-down'));
+    window.addEventListener('mouseup', () => ring.classList.remove('is-down'));
+
+    function cursorLoop() {
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      gx += (mx - gx) * 0.07;
+      gy += (my - gy) * 0.07;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      glow.style.left = gx + 'px';
+      glow.style.top = gy + 'px';
+      requestAnimationFrame(cursorLoop);
+    }
+    cursorLoop();
+
+    /* --- Typing effect (from your demo) --- */
+    const msg = 'Currently: deepening JavaScript, React next — and shipping more AI + web experiments.';
+    const el = document.getElementById('typed');
+    let ti = 0;
+    function type() {
+      if (ti <= msg.length) {
+        el.textContent = msg.slice(0, ti++);
+        setTimeout(type, ti > 50 ? 18 : 10);
+      }
+    }
+    if (!prefersReduced) type();
+
+    /* --- Scroll reveal --- */
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) e.target.classList.add('is-visible');
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    reveals.forEach((el) => io.observe(el));
+
+    /* --- 3D tilt cards --- */
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const px = (x / r.width - 0.5) * 2;
+        const py = (y / r.height - 0.5) * 2;
+        const max = 10;
+        card.style.transform = `perspective(900px) rotateY(${px * max}deg) rotateX(${-py * max}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    /* --- Magnetic buttons --- */
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = `translate(${dx * 0.08}px, ${dy * 0.08}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    document.getElementById('y').textContent = String(new Date().getFullYear());
+
+    document.querySelectorAll('.magnetic-row').forEach((row) => {
+      row.addEventListener('mousemove', (e) => {
+        const r = row.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        row.style.transform = `translate3d(${dx * 0.02}px, ${dy * 0.02}px, 0)`;
+      });
+      row.addEventListener('mouseleave', () => {
+        row.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
